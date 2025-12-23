@@ -4,6 +4,8 @@ import { useState, useMemo } from 'react';
 import { TransactionFilters } from './transaction-filters';
 import { TransactionList } from './transaction-list';
 import { AddTransactionButton } from './add-transaction-button';
+import { RecurringInfoCard } from './recurring-info-card';
+import { BulkActionsCard } from './bulk-actions-card';
 
 interface Transaction {
   id: string;
@@ -180,6 +182,12 @@ export function TransactionsClient({
 
       {/* Transaction List */}
       <TransactionList transactions={filteredTransactions as any} currency={currency} />
+
+      {/* Recurring Transactions */}
+      <RecurringInfoCard />
+
+      {/* Bulk Actions */}
+      <BulkActionsCard />
     </div>
   );
 }
