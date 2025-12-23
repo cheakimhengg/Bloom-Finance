@@ -1,9 +1,19 @@
 # Feature Specification: [FEATURE NAME]
 
-**Feature Branch**: `[###-feature-name]`  
-**Created**: [DATE]  
-**Status**: Draft  
+**Feature Branch**: `[###-feature-name]`
+**Created**: [DATE]
+**Status**: Draft
 **Input**: User description: "$ARGUMENTS"
+
+---
+
+**Constitution Reminder:** Bloom Finance builds joyful, beginner-friendly financial tools.
+- Use playful, encouraging language (never judgmental or complex)
+- Translate financial jargon to simple terms
+- Consider gamification opportunities (badges, streaks, progress)
+- Ensure accessibility (WCAG 2.1 AA) and security (Supabase RLS, server-side only for Plaid/Stripe)
+
+---
 
 ## User Scenarios & Testing *(mandatory)*
 

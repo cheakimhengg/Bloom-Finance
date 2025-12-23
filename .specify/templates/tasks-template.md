@@ -46,28 +46,45 @@ description: "Task list template for feature implementation"
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-**Purpose**: Project initialization and basic structure
+**Purpose**: Project initialization and basic structure per Bloom Finance Constitution
 
-- [ ] T001 Create project structure per implementation plan
-- [ ] T002 Initialize [language] project with [framework] dependencies
-- [ ] T003 [P] Configure linting and formatting tools
+- [ ] T001 Create Next.js 14+ project with TypeScript strict mode
+- [ ] T002 [P] Install and configure shadcn/ui + Tailwind CSS v3+
+- [ ] T003 [P] Configure ESLint + Prettier with Bloom Finance rules
+- [ ] T004 [P] Setup Supabase project and local development environment
+- [ ] T005 [P] Initialize Playwright for E2E testing
+- [ ] T006 [P] Configure Jest + React Testing Library
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Core infrastructure that MUST be complete before ANY user story can be implemented
+**Purpose**: Core infrastructure per Bloom Finance Constitution - MUST be complete before ANY user story
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-Examples of foundational tasks (adjust based on your project):
+### Security & Auth (Principle III - NON-NEGOTIABLE)
+- [ ] T007 Setup Supabase Auth with email/password provider
+- [ ] T008 Configure Supabase Row Level Security (RLS) policies for all tables
+- [ ] T009 [P] Create server-side Supabase client (lib/supabase/server.ts)
+- [ ] T010 [P] Create client-side Supabase client (lib/supabase/client.ts)
+- [ ] T011 [P] Implement auth middleware for protected routes
 
-- [ ] T004 Setup database schema and migrations framework
-- [ ] T005 [P] Implement authentication/authorization framework
-- [ ] T006 [P] Setup API routing and middleware structure
-- [ ] T007 Create base models/entities that all stories depend on
-- [ ] T008 Configure error handling and logging infrastructure
-- [ ] T009 Setup environment configuration management
+### Database & Schema
+- [ ] T012 Create initial Supabase migration for core tables (users, profiles, etc.)
+- [ ] T013 Add database indexes for frequently queried columns
+- [ ] T014 Setup database types generation (TypeScript from Supabase schema)
+
+### UI Foundation (Principle I: Simplicity & Joy + Principle V: Consistency)
+- [ ] T015 [P] Configure Tailwind design tokens (colors, spacing, typography)
+- [ ] T016 [P] Install core shadcn/ui components (button, card, input, form)
+- [ ] T017 [P] Create error boundary component with user-friendly messages
+- [ ] T018 [P] Create loading skeleton components
+
+### Developer Experience (Principle VII)
+- [ ] T019 Setup environment variables (.env.local, .env.example)
+- [ ] T020 [P] Configure CI/CD pipeline (GitHub Actions with type check, lint, tests)
+- [ ] T021 [P] Setup Vercel preview deployments
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -148,13 +165,33 @@ Examples of foundational tasks (adjust based on your project):
 
 ## Phase N: Polish & Cross-Cutting Concerns
 
-**Purpose**: Improvements that affect multiple user stories
+**Purpose**: Constitution compliance and improvements affecting multiple user stories
 
-- [ ] TXXX [P] Documentation updates in docs/
-- [ ] TXXX Code cleanup and refactoring
-- [ ] TXXX Performance optimization across all stories
-- [ ] TXXX [P] Additional unit tests (if requested) in tests/unit/
-- [ ] TXXX Security hardening
+### Constitution Compliance Checks
+- [ ] TXXX **Principle I**: Review all copy for joyful, encouraging tone (no jargon)
+- [ ] TXXX **Principle I**: Add gamification elements (badges, streaks, celebrations)
+- [ ] TXXX **Principle III**: Security audit - verify no client-side secrets
+- [ ] TXXX **Principle III**: Review all Supabase RLS policies for completeness
+- [ ] TXXX **Principle IV**: Run Lighthouse audit (target >90 all metrics)
+- [ ] TXXX **Principle IV**: Accessibility audit with keyboard nav + screen reader
+- [ ] TXXX **Principle V**: Verify all components use shadcn/ui (no custom UI libs)
+- [ ] TXXX **Principle V**: Code review for naming conventions (PascalCase/camelCase/UPPER_SNAKE_CASE)
+
+### Testing & Quality (Principle II)
+- [ ] TXXX [P] Unit tests for business logic in __tests__/unit/
+- [ ] TXXX [P] Component tests in __tests__/components/
+- [ ] TXXX E2E tests for critical flows in __tests__/e2e/
+- [ ] TXXX Verify test coverage >80% business logic, 100% financial calculations
+
+### Performance & Optimization (Principle IV)
+- [ ] TXXX [P] Optimize images (convert to WebP, add lazy loading)
+- [ ] TXXX [P] Implement code splitting for route-based chunks
+- [ ] TXXX Add loading states for all async operations
+- [ ] TXXX Verify FCP <1.5s and TTI <3s on mid-range mobile
+
+### Documentation (Principle VII)
+- [ ] TXXX [P] Update README with quick start guide
+- [ ] TXXX [P] Create ADR (Architecture Decision Record) for major decisions
 - [ ] TXXX Run quickstart.md validation
 
 ---
