@@ -95,21 +95,21 @@ Tasks are organized by **implementation phase** and **user story priority**:
 
 ### US1: Account Creation
 
-- [ ] T028 [P1] [US1] Create auth route group layout at `app/(auth)/layout.tsx` (centered card layout)
-- [ ] T029 [P1] [US1] Build signup page at `app/(auth)/signup/page.tsx` with email/password form (shadcn/ui Input + Button)
-- [ ] T030 [P1] [US1] Build login page at `app/(auth)/login/page.tsx` with email/password + "Forgot password?" link
-- [ ] T031 [P1] [US1] Create server action at `actions/auth.actions.ts` (signUp, signIn, signOut, resetPassword)
-- [ ] T032 [P1] [US1] Implement form validation with Zod schemas (email format, password strength 8+ chars)
-- [ ] T033 [P1] [US1] Add email verification flow (Supabase sends magic link, user clicks, redirect to /onboarding)
+- [x] T028 [P1] [US1] Create auth route group layout at `app/(auth)/layout.tsx` (centered card layout)
+- [x] T029 [P1] [US1] Build signup page at `app/(auth)/signup/page.tsx` with email/password form (shadcn/ui Input + Button)
+- [x] T030 [P1] [US1] Build login page at `app/(auth)/login/page.tsx` with email/password + "Forgot password?" link
+- [x] T031 [P1] [US1] Create server action at `actions/auth.actions.ts` (signUp, signIn, signOut, resetPassword)
+- [x] T032 [P1] [US1] Implement form validation with Zod schemas (email format, password strength 8+ chars)
+- [x] T033 [P1] [US1] Add email verification flow (Supabase sends magic link, user clicks, redirect to /onboarding)
 
 ### US1: Onboarding Flow
 
-- [ ] T034 [P1] [US1] Create onboarding route group layout at `app/(onboarding)/layout.tsx` (progress stepper UI)
-- [ ] T035 [P1] [US1] Build welcome page at `app/(onboarding)/welcome/page.tsx` (playful hero with "Let's start your journey!")
-- [ ] T036 [P1] [US1] Build currency selection page at `app/(onboarding)/currency/page.tsx` (dropdown with flags, store in profiles)
-- [ ] T037 [P1] [US1] Build bank connection page at `app/(onboarding)/bank-connect/page.tsx` (Plaid Link button + "Skip for now")
-- [ ] T038 [P1] [US1] Build first goal setup page at `app/(onboarding)/first-goal/page.tsx` (quick goal form with visual journey preview)
-- [ ] T039 [P1] [US1] Create server action at `actions/onboarding.actions.ts` (updateCurrency, saveFirstGoal, completeOnboarding)
+- [x] T034 [P1] [US1] Create onboarding route group layout at `app/(onboarding)/layout.tsx` (progress stepper UI)
+- [x] T035 [P1] [US1] Build welcome page at `app/(onboarding)/welcome/page.tsx` (playful hero with "Let's start your journey!")
+- [x] T036 [P1] [US1] Build currency selection page at `app/(onboarding)/currency/page.tsx` (dropdown with flags, store in profiles)
+- [x] T037 [P1] [US1] Build bank connection page at `app/(onboarding)/bank-connect/page.tsx` (Plaid Link button + "Skip for now")
+- [x] T038 [P1] [US1] Build first goal setup page at `app/(onboarding)/first-goal/page.tsx` (quick goal form with visual journey preview)
+- [x] T039 [P1] [US1] Create server action at `actions/onboarding.actions.ts` (updateCurrency, saveFirstGoal, completeOnboarding)
 
 ---
 
