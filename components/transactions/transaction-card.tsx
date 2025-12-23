@@ -100,7 +100,7 @@ export function TransactionCard({
 
   return (
     <>
-      <Card className="hover:bg-muted/50 transition-colors">
+      <Card className="hover:bg-muted/50 transition-smooth hover:shadow-md">
         <CardContent className="p-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 flex-1 min-w-0">

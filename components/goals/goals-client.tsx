@@ -12,6 +12,7 @@ import {
 import { Target, TrendingUp } from 'lucide-react';
 import { CreateGoalModal } from './create-goal-modal';
 import { useRouter } from 'next/navigation';
+import { AnimatedProgress } from '@/components/ui/animated-progress';
 
 interface Goal {
   id: string;
@@ -80,7 +81,7 @@ export function GoalsClient({
               const emoji = getJourneyEmoji(goal.journey_theme);
 
               return (
-                <Card key={goal.id}>
+                <Card key={goal.id} className="card-hover">
                   <CardHeader>
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-lg">{goal.name}</CardTitle>
@@ -96,12 +97,7 @@ export function GoalsClient({
                           {progress.toFixed(0)}%
                         </span>
                       </div>
-                      <div className="h-3 bg-muted rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-primary transition-all"
-                          style={{ width: `${Math.min(progress, 100)}%` }}
-                        />
-                      </div>
+                      <AnimatedProgress value={progress} />
                     </div>
 
                     <div className="flex justify-between text-sm">
