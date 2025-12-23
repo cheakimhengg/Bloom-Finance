@@ -1,5 +1,8 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { Sidebar } from '@/components/dashboard/sidebar';
+import { MobileTabs } from '@/components/dashboard/mobile-tabs';
+import { UserMenu } from '@/components/dashboard/user-menu';
 
 export default async function DashboardLayout({
   children,
@@ -28,8 +31,27 @@ export default async function DashboardLayout({
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="container mx-auto p-8">{children}</div>
+    <div className="flex h-screen overflow-hidden bg-background">
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:block">
+        <Sidebar />
+      </aside>
+
+      {/* Main Content */}
+      <div className="flex flex-1 flex-col overflow-hidden">
+        {/* Top Header */}
+        <header className="flex h-16 items-center justify-end border-b bg-card px-6">
+          <UserMenu />
+        </header>
+
+        {/* Content Area */}
+        <main className="flex-1 overflow-y-auto p-6 pb-20 md:pb-6">
+          {children}
+        </main>
+      </div>
+
+      {/* Mobile Bottom Tabs */}
+      <MobileTabs />
     </div>
   );
 }

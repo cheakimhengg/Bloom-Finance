@@ -86,7 +86,7 @@ export default function FirstGoalPage() {
       } else {
         toast({
           title: 'Goal created! 🎉',
-          description: 'Let's start growing your savings together!',
+          description: "Let's start growing your savings together!",
         });
         router.push('/dashboard');
       }
