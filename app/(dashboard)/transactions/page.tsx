@@ -1,8 +1,5 @@
 import { createClient } from '@/lib/supabase/server';
-import { Button } from '@/components/ui/button';
-import { Plus } from 'lucide-react';
-import { TransactionList } from '@/components/transactions/transaction-list';
-import { AddTransactionButton } from '@/components/transactions/add-transaction-button';
+import { TransactionsClient } from '@/components/transactions/transactions-client';
 
 export default async function TransactionsPage() {
   const supabase = await createClient();
@@ -25,6 +22,12 @@ export default async function TransactionsPage() {
     .order('date', { ascending: false })
     .limit(100);
 
+  // Fetch all categories for filtering
+  const { data: categories } = await supabase
+    .from('categories')
+    .select('id, name, emoji')
+    .order('name');
+
   // Transform data for TransactionList component
   const transformedTransactions = transactions?.map((t) => ({
     id: t.id,
@@ -42,22 +45,10 @@ export default async function TransactionsPage() {
   })) || [];
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Transactions 💸</h1>
-          <p className="text-muted-foreground">
-            Track all your income and expenses
-          </p>
-        </div>
-
-        <AddTransactionButton />
-      </div>
-
-      <TransactionList
-        transactions={transformedTransactions}
-        currency={profile?.currency || 'USD'}
-      />
-    </div>
+    <TransactionsClient
+      initialTransactions={transformedTransactions}
+      categories={categories || []}
+      currency={profile?.currency || 'USD'}
+    />
   );
 }

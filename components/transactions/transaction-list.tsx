@@ -9,6 +9,7 @@ interface Transaction {
   date: string;
   note?: string;
   type: 'income' | 'expense';
+  category_id: string;
   category: {
     name: string;
     emoji: string;
