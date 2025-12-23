@@ -128,26 +128,26 @@ Tasks are organized by **implementation phase** and **user story priority**:
 
 ### US2: Safe-to-Spend Card
 
-- [ ] T044 [P1] [US2] Create Safe-to-Spend calculation utility at `lib/utils/safe-to-spend.ts` (balance - bills - goals)
-- [ ] T045 [P1] [US2] Build SafeToSpendCard component at `components/dashboard/safe-to-spend-card.tsx` (large number, playful copy, tooltip)
-- [ ] T046 [P1] [US2] Add TanStack Query hook at `hooks/use-safe-to-spend.ts` (fetch transactions, goals, bills - refresh every 5min)
+- [x] T044 [P1] [US2] Create Safe-to-Spend calculation utility at `lib/utils/safe-to-spend.ts` (balance - bills - goals)
+- [x] T045 [P1] [US2] Build SafeToSpendCard component at `components/dashboard/safe-to-spend-card.tsx` (large number, playful copy, tooltip)
+- [x] T046 [P1] [US2] Add TanStack Query hook at `hooks/use-safe-to-spend.ts` (fetch transactions, goals, bills - refresh every 5min)
 
 ### US2: Spending Breakdown
 
-- [ ] T047 [P1] [US2] Create category spending aggregation utility at `lib/utils/category-spending.ts` (group by category, sum amounts)
-- [ ] T048 [P1] [US2] Build CategoryPieChart component at `components/dashboard/category-pie-chart.tsx` (recharts donut with emojis)
-- [ ] T049 [P1] [US2] Build SpendingBreakdownCard component at `components/dashboard/spending-breakdown-card.tsx` (pie chart + legend)
+- [x] T047 [P1] [US2] Create category spending aggregation utility at `lib/utils/category-spending.ts` (group by category, sum amounts)
+- [x] T048 [P1] [US2] Build CategoryPieChart component at `components/dashboard/category-pie-chart.tsx` (recharts donut with emojis)
+- [x] T049 [P1] [US2] Build SpendingBreakdownCard component at `components/dashboard/spending-breakdown-card.tsx` (pie chart + legend)
 
 ### US2: Habit Spotlight
 
-- [ ] T050 [P1] [US2] Create habit detection utility at `lib/utils/habit-detector.ts` (find recurring merchants, frequency patterns)
-- [ ] T051 [P1] [US2] Build HabitSpotlightCard component at `components/dashboard/habit-spotlight-card.tsx` (merchant name, frequency, badge)
+- [x] T050 [P1] [US2] Create habit detection utility at `lib/utils/habit-detector.ts` (find recurring merchants, frequency patterns)
+- [x] T051 [P1] [US2] Build HabitSpotlightCard component at `components/dashboard/habit-spotlight-card.tsx` (merchant name, frequency, badge)
 
 ### US2: Quick Actions
 
-- [ ] T052 [P1] [US2] Build QuickActionsCard component at `components/dashboard/quick-actions-card.tsx` (3 buttons: Add Transaction, Set Goal, Link Bank)
-- [ ] T053 [P1] [US2] Build dashboard page at `app/(dashboard)/dashboard/page.tsx` (compose all cards with grid layout)
-- [ ] T054 [P1] [US2] Add dashboard loading state at `app/(dashboard)/dashboard/loading.tsx` (skeleton cards)
+- [x] T052 [P1] [US2] Build QuickActionsCard component at `components/dashboard/quick-actions-card.tsx` (3 buttons: Add Transaction, Set Goal, Link Bank)
+- [x] T053 [P1] [US2] Build dashboard page at `app/(dashboard)/dashboard/page.tsx` (compose all cards with grid layout)
+- [x] T054 [P1] [US2] Add dashboard loading state at `app/(dashboard)/dashboard/loading.tsx` (skeleton cards)
 
 ---
 
