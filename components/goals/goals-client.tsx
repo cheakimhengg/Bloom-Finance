@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/card';
 import { Target, TrendingUp } from 'lucide-react';
 import { CreateGoalModal } from './create-goal-modal';
+import { ContributeGoalModal } from './contribute-goal-modal';
 import { useRouter } from 'next/navigation';
 import { AnimatedProgress } from '@/components/ui/animated-progress';
 
@@ -37,8 +38,13 @@ export function GoalsClient({
 }: GoalsClientProps) {
   const router = useRouter();
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [contributeGoal, setContributeGoal] = useState<Goal | null>(null);
 
   function handleGoalCreated() {
+    router.refresh();
+  }
+
+  function handleContributeSuccess() {
     router.refresh();
   }
 
@@ -120,7 +126,11 @@ export function GoalsClient({
                       </span>
                     </div>
 
-                    <Button variant="outline" className="w-full" disabled>
+                    <Button
+                      variant="outline"
+                      className="w-full"
+                      onClick={() => setContributeGoal(goal)}
+                    >
                       <TrendingUp className="mr-2 h-4 w-4" />
                       Contribute
                     </Button>
@@ -217,6 +227,16 @@ export function GoalsClient({
         onOpenChange={setShowCreateModal}
         onSuccess={handleGoalCreated}
       />
+
+      {contributeGoal && (
+        <ContributeGoalModal
+          open={!!contributeGoal}
+          onOpenChange={(open) => !open && setContributeGoal(null)}
+          goal={contributeGoal}
+          currency={currency}
+          onSuccess={handleContributeSuccess}
+        />
+      )}
     </div>
   );
 }
