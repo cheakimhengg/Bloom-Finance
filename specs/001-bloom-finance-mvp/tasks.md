@@ -224,31 +224,31 @@ Tasks are organized by **implementation phase** and **user story priority**:
 
 ### US5: Goal Creation & Editing
 
-- [ ] T083 [P3] [US5] Build CreateGoalModal component at `components/goals/create-goal-modal.tsx` (Dialog with form)
-- [ ] T084 [P3] [US5] Create GoalTypeSelector component at `components/goals/goal-type-selector.tsx` (Emergency Fund, Vacation, etc.)
-- [ ] T085 [P3] [US5] Create JourneyThemePicker component at `components/goals/journey-theme-picker.tsx` (Money Tree, Dream Island, Rocket)
-- [ ] T086 [P3] [US5] Create server action at `actions/goals.actions.ts` (createGoal, updateGoal, deleteGoal, contributeToGoal)
-- [ ] T087 [P3] [US5] Add form validation with Zod (goal name, target amount > 0, journey theme required)
+- [x] T083 [P3] [US5] Build CreateGoalModal component at `components/goals/create-goal-modal.tsx` (Dialog with form)
+- [x] T084 [P3] [US5] Create GoalTypeSelector component at `components/goals/goal-type-selector.tsx` (Emergency Fund, Vacation, etc.)
+- [x] T085 [P3] [US5] Create JourneyThemePicker component at `components/goals/journey-theme-picker.tsx` (Money Tree, Dream Island, Rocket)
+- [x] T086 [P3] [US5] Create server action at `actions/goals.actions.ts` (createGoal, updateGoal, deleteGoal, contributeToGoal)
+- [x] T087 [P3] [US5] Add form validation with Zod (goal name, target amount > 0, journey theme required)
 
 ### US5: Visual Goal Journeys
 
-- [ ] T088 [P3] [US5] Build GoalJourneyCard component at `components/goals/goal-journey-card.tsx` (animated SVG with progress %)
-- [ ] T089 [P3] [US5] Create MoneyTreeJourney component at `components/goals/journeys/money-tree.tsx` (tree grows with progress)
-- [ ] T090 [P3] [US5] Create DreamIslandJourney component at `components/goals/journeys/dream-island.tsx` (bridge builds to island)
-- [ ] T091 [P3] [US5] Create RocketJourney component at `components/goals/journeys/rocket.tsx` (rocket ascends to moon)
-- [ ] T092 [P3] [US5] Add celebration animation at `components/goals/goal-celebration.tsx` (confetti when goal 100% complete)
+- [x] T088 [P3] [US5] Build GoalJourneyCard component at `components/goals/goal-journey-card.tsx` (animated SVG with progress %)
+- [x] T089 [P3] [US5] Create MoneyTreeJourney component at `components/goals/journeys/money-tree.tsx` (tree grows with progress)
+- [x] T090 [P3] [US5] Create DreamIslandJourney component at `components/goals/journeys/dream-island.tsx` (bridge builds to island)
+- [x] T091 [P3] [US5] Create RocketJourney component at `components/goals/journeys/rocket.tsx` (rocket ascends to moon)
+- [x] T092 [P3] [US5] Add celebration animation at `components/goals/goal-celebration.tsx` (confetti when goal 100% complete)
 
 ### US5: Badges & Streaks
 
-- [ ] T093 [P3] [US5] Create badge award logic at `lib/utils/badge-awarder.ts` (First Goal, Saver Streak, Big Spender, etc.)
-- [ ] T094 [P3] [US5] Build BadgeDisplay component at `components/goals/badge-display.tsx` (grid of earned badges with tooltips)
-- [ ] T095 [P3] [US5] Create StreakCounter component at `components/goals/streak-counter.tsx` (consecutive days with contributions)
+- [x] T093 [P3] [US5] Create badge award logic at `lib/utils/badge-awarder.ts` (First Goal, Saver Streak, Big Spender, etc.)
+- [x] T094 [P3] [US5] Build BadgeDisplay component at `components/goals/badge-display.tsx` (grid of earned badges with tooltips)
+- [x] T095 [P3] [US5] Create StreakCounter component at `components/goals/streak-counter.tsx` (consecutive days with contributions)
 - [ ] T096 [P3] [US5] Add badge notification toast when new badge earned
 
 ### US5: Goals Page
 
-- [ ] T097 [P3] [US5] Create goals page at `app/(dashboard)/goals/page.tsx` (active goals list + badges + streaks)
-- [ ] T098 [P3] [US5] Add TanStack Query hook at `hooks/use-goals.ts` (fetch goals, optimistic updates for contributions)
+- [x] T097 [P3] [US5] Create goals page at `app/(dashboard)/goals/page.tsx` (active goals list + badges + streaks)
+- [x] T098 [P3] [US5] Add TanStack Query hook at `hooks/use-goals.ts` (fetch goals, optimistic updates for contributions)
 
 ---
 
