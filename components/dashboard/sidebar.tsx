@@ -9,11 +9,13 @@ import {
   Target,
   Split,
   Settings,
+  TrendingUp,
 } from 'lucide-react';
 
 const navigation = [
   { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Transactions', href: '/transactions', icon: Receipt },
+  { name: 'Insights', href: '/insights', icon: TrendingUp },
   { name: 'Goals', href: '/goals', icon: Target },
   { name: 'Bill Split', href: '/bill-split', icon: Split },
   { name: 'Settings', href: '/settings', icon: Settings },
