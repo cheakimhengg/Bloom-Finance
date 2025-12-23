@@ -89,6 +89,57 @@ export async function updateGoalProgress(goalId: string, amount: number) {
   return { success: true, completed: isCompleted };
 }
 
+export async function updateGoal(
+  goalId: string,
+  data: {
+    name?: string;
+    targetAmount?: number;
+    journeyTheme?: 'money_tree' | 'dream_island' | 'rocket';
+  }
+) {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return { error: 'Not authenticated' };
+  }
+
+  const updateData: {
+    name?: string;
+    target_amount?: number;
+    journey_theme?: string;
+  } = {};
+
+  if (data.name !== undefined) {
+    updateData.name = data.name;
+  }
+
+  if (data.targetAmount !== undefined) {
+    updateData.target_amount = data.targetAmount;
+  }
+
+  if (data.journeyTheme !== undefined) {
+    updateData.journey_theme = data.journeyTheme;
+  }
+
+  const { error } = await supabase
+    .from('goals')
+    .update(updateData)
+    .eq('id', goalId)
+    .eq('user_id', user.id);
+
+  if (error) {
+    return { error: error.message };
+  }
+
+  revalidatePath('/goals');
+  revalidatePath('/dashboard');
+  return { success: true };
+}
+
 export async function deleteGoal(goalId: string) {
   const supabase = await createClient();
 

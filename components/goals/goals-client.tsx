@@ -9,11 +9,14 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Target, TrendingUp } from 'lucide-react';
+import { Target, TrendingUp, Edit2, Trash2 } from 'lucide-react';
 import { CreateGoalModal } from './create-goal-modal';
 import { ContributeGoalModal } from './contribute-goal-modal';
+import { EditGoalModal } from './edit-goal-modal';
 import { useRouter } from 'next/navigation';
 import { AnimatedProgress } from '@/components/ui/animated-progress';
+import { useToast } from '@/hooks/use-toast';
+import { deleteGoal } from '@/actions/goals.actions';
 
 interface Goal {
   id: string;
@@ -37,8 +40,11 @@ export function GoalsClient({
   currency,
 }: GoalsClientProps) {
   const router = useRouter();
+  const { toast } = useToast();
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [contributeGoal, setContributeGoal] = useState<Goal | null>(null);
+  const [editGoal, setEditGoal] = useState<Goal | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   function handleGoalCreated() {
     router.refresh();
@@ -46,6 +52,48 @@ export function GoalsClient({
 
   function handleContributeSuccess() {
     router.refresh();
+  }
+
+  function handleEditSuccess() {
+    router.refresh();
+  }
+
+  async function handleDelete(goal: Goal) {
+    if (
+      !confirm(
+        `Delete "${goal.name}"? This will permanently remove this goal and cannot be undone.`
+      )
+    ) {
+      return;
+    }
+
+    setIsDeleting(true);
+
+    try {
+      const result = await deleteGoal(goal.id);
+
+      if (result.error) {
+        toast({
+          variant: 'destructive',
+          title: 'Failed to delete goal',
+          description: result.error,
+        });
+      } else {
+        toast({
+          title: 'Goal deleted',
+          description: `${goal.name} has been removed.`,
+        });
+        router.refresh();
+      }
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Something went wrong',
+        description: 'Please try again later.',
+      });
+    } finally {
+      setIsDeleting(false);
+    }
   }
 
   const getJourneyEmoji = (theme: string) => {
@@ -91,7 +139,27 @@ export function GoalsClient({
                   <CardHeader>
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-lg">{goal.name}</CardTitle>
-                      <span className="text-3xl">{emoji}</span>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => setEditGoal(goal)}
+                          disabled={isDeleting}
+                          className="h-8 w-8"
+                        >
+                          <Edit2 className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => handleDelete(goal)}
+                          disabled={isDeleting}
+                          className="h-8 w-8 text-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                        <span className="text-2xl ml-1">{emoji}</span>
+                      </div>
                     </div>
                     <CardDescription>{goal.goal_type}</CardDescription>
                   </CardHeader>
@@ -155,7 +223,18 @@ export function GoalsClient({
                   <CardHeader>
                     <div className="flex items-center justify-between">
                       <CardTitle className="text-lg">{goal.name}</CardTitle>
-                      <span className="text-3xl">{emoji}</span>
+                      <div className="flex items-center gap-1">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => handleDelete(goal)}
+                          disabled={isDeleting}
+                          className="h-8 w-8 text-destructive hover:text-destructive"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                        <span className="text-2xl ml-1">{emoji}</span>
+                      </div>
                     </div>
                     <CardDescription>
                       Completed! 🎊 {goal.goal_type}
@@ -237,6 +316,13 @@ export function GoalsClient({
           onSuccess={handleContributeSuccess}
         />
       )}
+
+      <EditGoalModal
+        open={!!editGoal}
+        onOpenChange={(open) => !open && setEditGoal(null)}
+        goal={editGoal}
+        onSuccess={handleEditSuccess}
+      />
     </div>
   );
 }
