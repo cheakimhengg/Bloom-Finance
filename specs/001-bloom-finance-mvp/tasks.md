@@ -121,10 +121,10 @@ Tasks are organized by **implementation phase** and **user story priority**:
 
 ### US2: Dashboard Layout
 
-- [ ] T040 [P1] [US2] Create dashboard route group layout at `app/(dashboard)/layout.tsx` (sidebar nav + mobile bottom tabs)
-- [ ] T041 [P1] [US2] Build sidebar navigation component at `components/dashboard/sidebar.tsx` (Dashboard, Transactions, Goals, Bill Split, Settings)
-- [ ] T042 [P1] [US2] Create mobile bottom tabs component at `components/dashboard/mobile-tabs.tsx` (5 icons with active state)
-- [ ] T043 [P1] [US2] Build user menu component at `components/dashboard/user-menu.tsx` (Avatar, display name, Sign Out)
+- [x] T040 [P1] [US2] Create dashboard route group layout at `app/(dashboard)/layout.tsx` (sidebar nav + mobile bottom tabs)
+- [x] T041 [P1] [US2] Build sidebar navigation component at `components/dashboard/sidebar.tsx` (Dashboard, Transactions, Goals, Bill Split, Settings)
+- [x] T042 [P1] [US2] Create mobile bottom tabs component at `components/dashboard/mobile-tabs.tsx` (5 icons with active state)
+- [x] T043 [P1] [US2] Build user menu component at `components/dashboard/user-menu.tsx` (Avatar, display name, Sign Out)
 
 ### US2: Safe-to-Spend Card
 
@@ -159,19 +159,19 @@ Tasks are organized by **implementation phase** and **user story priority**:
 
 ### US3: Manual Transaction Entry
 
-- [ ] T055 [P2] [US3] Build AddTransactionModal component at `components/transactions/add-transaction-modal.tsx` (Dialog with form)
-- [ ] T056 [P2] [US3] Create CategoryPicker component at `components/transactions/category-picker.tsx` (emoji grid, custom category option)
-- [ ] T057 [P2] [US3] Create MerchantInput component at `components/transactions/merchant-input.tsx` (autocomplete from past merchants)
-- [ ] T058 [P2] [US3] Create server action at `actions/transactions.actions.ts` (createTransaction, updateTransaction, deleteTransaction)
-- [ ] T059 [P2] [US3] Add form validation with Zod (amount > 0, merchant name, category required, optional note)
+- [x] T055 [P2] [US3] Build AddTransactionModal component at `components/transactions/add-transaction-modal.tsx` (Dialog with form)
+- [x] T056 [P2] [US3] Create CategoryPicker component at `components/transactions/category-picker.tsx` (emoji grid, custom category option)
+- [x] T057 [P2] [US3] Create MerchantInput component at `components/transactions/merchant-input.tsx` (autocomplete from past merchants)
+- [x] T058 [P2] [US3] Create server action at `actions/transactions.actions.ts` (createTransaction, updateTransaction, deleteTransaction)
+- [x] T059 [P2] [US3] Add form validation with Zod (amount > 0, merchant name, category required, optional note)
 
 ### US3: Transaction List & Filters
 
-- [ ] T060 [P2] [US3] Build TransactionList component at `components/transactions/transaction-list.tsx` (infinite scroll with TanStack Query)
-- [ ] T061 [P2] [US3] Create TransactionCard component at `components/transactions/transaction-card.tsx` (emoji, merchant, amount, date, edit/delete)
-- [ ] T062 [P2] [US3] Build FilterBar component at `components/transactions/filter-bar.tsx` (date range, category multiselect, search)
-- [ ] T063 [P2] [US3] Create transactions page at `app/(dashboard)/transactions/page.tsx` (FilterBar + TransactionList + Add button)
-- [ ] T064 [P2] [US3] Add optimistic updates for create/edit/delete (TanStack Query mutations)
+- [x] T060 [P2] [US3] Build TransactionList component at `components/transactions/transaction-list.tsx` (infinite scroll with TanStack Query)
+- [x] T061 [P2] [US3] Create TransactionCard component at `components/transactions/transaction-card.tsx` (emoji, merchant, amount, date, edit/delete)
+- [x] T062 [P2] [US3] Build FilterBar component at `components/transactions/filter-bar.tsx` (date range, category multiselect, search)
+- [x] T063 [P2] [US3] Create transactions page at `app/(dashboard)/transactions/page.tsx` (FilterBar + TransactionList + Add button)
+- [x] T064 [P2] [US3] Add optimistic updates for create/edit/delete (TanStack Query mutations)
 
 ### US3: Plaid Bank Integration (Server-Side Only)
 
