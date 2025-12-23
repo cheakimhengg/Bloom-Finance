@@ -11,27 +11,81 @@
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
-
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]  
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]  
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]  
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]  
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
-**Project Type**: [single/web/mobile - determines source structure]  
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]  
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]  
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Language/Version**: TypeScript (strict mode) with Next.js 14+ (App Router)
+**Primary Dependencies**:
+- Frontend: Next.js 14+, React, shadcn/ui, Tailwind CSS v3+
+- Backend: Supabase (PostgreSQL + Auth + Storage + Realtime)
+- Payments: Stripe
+- Bank Linking: Plaid (server-side only)
+**Storage**: Supabase PostgreSQL with Row Level Security (RLS)
+**Testing**: Jest (unit), React Testing Library (component), Playwright (E2E)
+**Target Platform**: Web (Progressive Web App via Vercel deployment)
+**Project Type**: Web application (Next.js full-stack)
+**Performance Goals**:
+- Lighthouse score >90 (all metrics)
+- First Contentful Paint (FCP) <1.5s on 3G
+- Time to Interactive (TTI) <3s on mid-range mobile
+**Constraints**:
+- Security: OWASP Top 10 compliance, Supabase RLS for all tables
+- Accessibility: WCAG 2.1 AA required
+- UI: shadcn/ui components only, Tailwind CSS only
+- Auth: Supabase Auth exclusively (no custom auth)
+**Scale/Scope**: MVP targeting individual users, designed for 10k+ users scalability
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+Reference: `.specify/memory/constitution.md` (Bloom Finance Constitution v1.0.0)
+
+**I. Simplicity & Joy First**
+- [ ] Does this feature feel approachable and positive to beginners?
+- [ ] Have we translated financial jargon to beginner-friendly language?
+- [ ] Does the UI use soft colors, rounded corners, and playful language?
+- [ ] Are there gamification opportunities (badges, streaks, progress)?
+
+**II. Code Quality & Maintainability**
+- [ ] TypeScript strict mode enabled and enforced?
+- [ ] Test strategy defined (Jest unit + RTL component + Playwright E2E)?
+- [ ] Test coverage targets met (>80% business logic, 100% financial calculations)?
+- [ ] ESLint + Prettier configured in CI/CD?
+
+**III. Security & Privacy First (Fintech Standard)** ⚠️ NON-NEGOTIABLE
+- [ ] No secrets exposed client-side?
+- [ ] Supabase RLS policies defined for all tables?
+- [ ] Plaid integration uses server-side token exchange only?
+- [ ] Authentication required for all financial data access?
+- [ ] Manual entry option available (bank linking is optional)?
+- [ ] OWASP Top 10 vulnerabilities considered?
+
+**IV. Performance & Accessibility**
+- [ ] Lighthouse score target >90 documented?
+- [ ] WCAG 2.1 AA compliance verified (keyboard nav, screen readers)?
+- [ ] Optimized images (WebP, lazy loading)?
+- [ ] Code splitting strategy defined?
+- [ ] Loading states for async operations?
+
+**V. Consistency**
+- [ ] Using shadcn/ui components exclusively (no custom UI libs)?
+- [ ] Following Tailwind CSS for styling (no CSS-in-JS)?
+- [ ] File structure matches: `/app`, `/components`, `/lib`, `/hooks`, `/types`, `/actions`?
+- [ ] Naming conventions: PascalCase components, camelCase utils, UPPER_SNAKE_CASE constants?
+
+**VI. Scalability & Monetization Ready**
+- [ ] Feature flagging strategy for premium features?
+- [ ] Stripe integration considered (if paid feature)?
+- [ ] Database indexing for frequently queried columns?
+- [ ] Pagination for list views?
+- [ ] Graceful degradation for premium feature access?
+
+**VII. Developer Experience**
+- [ ] Clear error messages and user-friendly error UI?
+- [ ] Fast CI/CD (tests <5 minutes)?
+- [ ] Preview deployment strategy (Vercel)?
+- [ ] Documentation plan (README, ADRs for major decisions)?
+
+**Violations Requiring Justification:**
+[Document any violations with rationale - escalate using priority order from constitution]
 
 ## Project Structure
 
@@ -48,51 +102,80 @@ specs/[###-feature]/
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+Bloom Finance - Next.js 14+ Full-Stack Structure
 
-tests/
-├── contract/
-├── integration/
-└── unit/
+app/                          # Next.js App Router (pages & routing)
+├── (auth)/                   # Auth route group (login, signup, etc.)
+├── (dashboard)/              # Protected dashboard routes
+├── api/                      # API routes (server-side endpoints)
+├── layout.tsx                # Root layout
+└── page.tsx                  # Home page
 
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
-├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
+components/                   # Reusable UI components
+├── ui/                       # shadcn/ui components (auto-generated)
+│   ├── button.tsx
+│   ├── card.tsx
+│   ├── input.tsx
+│   └── ...
+└── [feature]/                # Feature-specific components
+    ├── TransactionCard.tsx
+    ├── BudgetProgress.tsx
+    └── ...
 
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
+lib/                          # Business logic & utilities
+├── supabase/                 # Supabase client & helpers
+│   ├── client.ts
+│   ├── server.ts
+│   └── middleware.ts
+├── plaid/                    # Plaid integration (server-side only)
+├── stripe/                   # Stripe integration
+├── utils/                    # Utility functions
+│   ├── formatCurrency.ts
+│   ├── dateHelpers.ts
+│   └── ...
+└── constants.ts              # App-wide constants
 
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
+hooks/                        # React custom hooks
+├── useAuth.ts
+├── useTransactions.ts
+└── ...
 
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+types/                        # TypeScript type definitions
+├── database.types.ts         # Supabase generated types
+├── plaid.types.ts
+└── [feature].types.ts
+
+actions/                      # Next.js Server Actions
+├── auth.actions.ts
+├── transactions.actions.ts
+└── ...
+
+__tests__/                    # Test files
+├── unit/                     # Jest unit tests
+├── components/               # React Testing Library component tests
+└── e2e/                      # Playwright E2E tests
+
+public/                       # Static assets
+├── images/
+├── icons/
+└── ...
+
+supabase/                     # Supabase migrations & config
+├── migrations/
+└── config.toml
+
+.specify/                     # Specify framework (feature specs & plans)
+├── memory/
+│   └── constitution.md
+├── templates/
+└── specs/
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+**Structure Decision**: Next.js 14+ App Router full-stack architecture with Supabase
+backend. All components use shadcn/ui + Tailwind CSS. Server-side logic in `/actions`
+and `/app/api`. Database schema managed via Supabase migrations.
 
 ## Complexity Tracking
 
