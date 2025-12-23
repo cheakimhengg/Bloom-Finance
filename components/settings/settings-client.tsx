@@ -20,7 +20,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { User, CreditCard, Sparkles, Bell, Check, X, Tags } from 'lucide-react';
+import { User, CreditCard, Sparkles, Bell, Check, X, Tags, Download } from 'lucide-react';
 import { updateProfile } from '@/actions/settings.actions';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -335,6 +335,37 @@ export function SettingsClient({ user, profile, tier }: SettingsClientProps) {
         </CardContent>
       </Card>
 
+      {/* Data Export */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <Download className="h-5 w-5" />
+                Data Export
+              </CardTitle>
+              <CardDescription>
+                Download your financial data
+              </CardDescription>
+            </div>
+            <Link href="/export">
+              <Button variant="outline">Export</Button>
+            </Link>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">
+            Export your transactions and goals in CSV or JSON format:
+          </p>
+          <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
+            <li>• Download all transactions</li>
+            <li>• Export goals and progress</li>
+            <li>• Choose CSV or JSON format</li>
+            <li>• Filter by date range</li>
+          </ul>
+        </CardContent>
+      </Card>
+
       {/* Notifications */}
       <Card>
         <CardHeader>
@@ -385,9 +416,6 @@ export function SettingsClient({ user, profile, tier }: SettingsClientProps) {
             </li>
             <li>
               🔐 <strong>Security</strong> - Two-factor authentication
-            </li>
-            <li>
-              📥 <strong>Data Export</strong> - Download all your data
             </li>
           </ul>
         </CardContent>
