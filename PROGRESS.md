@@ -1,7 +1,7 @@
 # Bloom Finance - Implementation Progress
 
 **Last Updated**: December 23, 2025
-**Overall Progress**: 63/145 tasks (43% complete)
+**Overall Progress**: 63/145 tasks (43% complete) + Placeholder Pages ✅
 
 ## ✅ Completed Phases
 
@@ -99,6 +99,9 @@
 3. **Dashboard**: Safe-to-Spend, Spending breakdown, Habits, Goals
 4. **Transactions**: Manual entry, list view, edit/delete, categorization
 5. **Navigation**: Responsive sidebar (desktop) + bottom tabs (mobile)
+6. **Goals Page**: Display active/completed goals with progress
+7. **Bill Split Page**: Feature preview with examples
+8. **Settings Page**: Profile, subscription, notifications preview
 
 ### Partially Working 🔄
 1. **Transaction Management**: Manual entry works, Plaid & AI pending
@@ -178,6 +181,8 @@ All implementation follows 7 core principles:
 3. `272381e` - Phase 3: Onboarding flow
 4. `13756aa` - Phase 4: Dashboard analytics & navigation
 5. `56d07e0` - Phase 5 Part 1: Transaction management
+6. `0833117` - docs: Progress and development guides
+7. `8bc2a84` - feat: Placeholder pages (Goals, Bill Split, Settings)
 
 ## 🛠️ Tech Stack
 
