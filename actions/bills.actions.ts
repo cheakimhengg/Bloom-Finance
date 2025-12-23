@@ -110,7 +110,7 @@ export async function createBill(data: z.infer<typeof createBillSchema>) {
     };
   } catch (error) {
     if (error instanceof z.ZodError) {
-      return { error: error.errors[0].message };
+      return { error: error.issues[0].message };
     }
     console.error('Error creating bill:', error);
     return { error: 'An unexpected error occurred' };
