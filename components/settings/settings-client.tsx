@@ -20,9 +20,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { User, CreditCard, Sparkles, Bell, Check, X } from 'lucide-react';
+import { User, CreditCard, Sparkles, Bell, Check, X, Tags } from 'lucide-react';
 import { updateProfile } from '@/actions/settings.actions';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 interface SettingsClientProps {
   user: {
@@ -299,6 +300,38 @@ export function SettingsClient({ user, profile, tier }: SettingsClientProps) {
               </Button>
             </>
           )}
+        </CardContent>
+      </Card>
+
+      {/* Categories */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center justify-between">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <Tags className="h-5 w-5" />
+                Categories
+              </CardTitle>
+              <CardDescription>
+                Manage your transaction categories
+              </CardDescription>
+            </div>
+            <Link href="/settings/categories">
+              <Button variant="outline">Manage</Button>
+            </Link>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="text-sm text-muted-foreground">
+            Create custom categories to organize your transactions exactly how
+            you want. You can:
+          </p>
+          <ul className="mt-3 space-y-1 text-sm text-muted-foreground">
+            <li>• Create unlimited custom categories</li>
+            <li>• Choose custom emojis and colors</li>
+            <li>• Edit or delete your categories</li>
+            <li>• Separate income and expense categories</li>
+          </ul>
         </CardContent>
       </Card>
 
