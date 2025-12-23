@@ -33,6 +33,7 @@ export default async function TransactionsPage() {
     date: t.date,
     note: t.note,
     type: t.type as 'income' | 'expense',
+    category_id: t.category_id,
     category: {
       name: t.categories?.name || 'Uncategorized',
       emoji: t.categories?.emoji || '❓',
